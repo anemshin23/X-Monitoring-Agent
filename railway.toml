@@ -1,0 +1,11 @@
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "curl -L -o bun.zip https://github.com/oven-sh/bun/releases/latest/download/bun-linux-x64.zip && unzip bun.zip && mv bun-linux-x64/bun /usr/local/bin/bun && chmod +x /usr/local/bin/bun && rm -rf bun.zip bun-linux-x64 && export PATH=\"/usr/local/bin:$PATH\" && pnpm start"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 10
+
+[env]
+NODE_ENV = "production"
+PNPM_HOME = "/app/.pnpm"

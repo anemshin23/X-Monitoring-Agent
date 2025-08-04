@@ -1,0 +1,18 @@
+[phases.setup]
+nixPkgs = ["nodejs", "pnpm", "unzip", "wget", "curl"]
+
+[phases.install]
+cmds = [
+  "curl -L -o bun.zip https://github.com/oven-sh/bun/releases/latest/download/bun-linux-x64.zip",
+  "unzip bun.zip",
+  "mv bun-linux-x64/bun /usr/local/bin/bun",
+  "chmod +x /usr/local/bin/bun",
+  "rm -rf bun.zip bun-linux-x64",
+  "pnpm install --frozen-lockfile"
+]
+
+[phases.build]
+cmds = ["pnpm run build"]
+
+[start]
+cmd = "pnpm start" 
